@@ -1,0 +1,54 @@
+/* Rainbow Mode (Konami Code) */
+.rainbow-mode {
+    animation: rainbowBg 5s linear infinite;
+}
+
+.rainbow-mode .card {
+    animation: rainbowBorder 2s linear infinite;
+}
+
+@keyframes rainbowBg {
+    0% {
+        filter: hue-rotate(0deg);
+    }
+
+    100% {
+        filter: hue-rotate(360deg);
+    }
+}
+
+@keyframes rainbowBorder {
+    0% {
+        border-color: red;
+    }
+
+    20% {
+        border-color: orange;
+    }
+
+    40% {
+        border-color: yellow;
+    }
+
+    60% {
+        border-color: green;
+    }
+
+    80% {
+        border-color: blue;
+    }
+
+    100% {
+        border-color: violet;
+    }
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}

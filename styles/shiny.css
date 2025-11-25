@@ -1,0 +1,47 @@
+/* Shiny Mobs - MC Enchanted Style */
+.card.shiny {
+    border: 4px solid #ffaa00 !important;
+    box-shadow: 0 0 0 2px #000, 0 0 20px #ffaa00, 0 0 40px #ffaa00;
+    animation: shinyPulse 2s infinite;
+}
+
+.card.shiny img {
+    filter: hue-rotate(150deg) brightness(1.2);
+    image-rendering: pixelated;
+}
+
+.card.shiny::after {
+    content: '✨';
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    font-size: 20px;
+    animation: sparkle 1s infinite alternate;
+    text-shadow: 0 0 8px #ffff55;
+}
+
+@keyframes shinyPulse {
+    0% {
+        box-shadow: 0 0 0 2px #000, 0 0 20px #ffaa00;
+    }
+
+    50% {
+        box-shadow: 0 0 0 2px #000, 0 0 40px #ffff55, 0 0 60px #ffaa00;
+    }
+
+    100% {
+        box-shadow: 0 0 0 2px #000, 0 0 20px #ffaa00;
+    }
+}
+
+@keyframes sparkle {
+    0% {
+        transform: scale(1) rotate(0deg);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: scale(1.3) rotate(15deg);
+        opacity: 1;
+    }
+}

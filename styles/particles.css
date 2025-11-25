@@ -1,0 +1,45 @@
+/* Particles - MC Style */
+.particle {
+    position: fixed;
+    width: 16px;
+    height: 16px;
+    pointer-events: none;
+    z-index: 9999;
+    background-size: contain;
+    background-repeat: no-repeat;
+    animation: particle-anim 1s forwards;
+    image-rendering: pixelated;
+}
+
+.particle-heart {
+    background-image: url('https://minecraft.wiki/images/Heart.png');
+    image-rendering: pixelated;
+}
+
+.particle-smoke {
+    background-image: url('https://minecraft.wiki/images/Campfire_Smoke_Particle.png');
+    /* MC Square Particle */
+    background-color: #555;
+    width: 8px;
+    height: 8px;
+    /* No border-radius - keep it blocky */
+}
+
+.particle-villager {
+    background-image: url('https://minecraft.wiki/images/Emerald.png');
+    width: 16px;
+    height: 16px;
+    image-rendering: pixelated;
+}
+
+@keyframes particle-anim {
+    0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(var(--tx), var(--ty)) scale(0);
+        opacity: 0;
+    }
+}

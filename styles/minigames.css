@@ -1,0 +1,182 @@
+.cs-grid {
+    display: grid;
+    gap: 2px;
+    background-color: #8b8b8b;
+    padding: 5px;
+    border: 2px solid #555;
+    border-bottom-color: #fff;
+    border-right-color: #fff;
+    width: fit-content;
+    margin: 0 auto;
+}
+
+.cs-cell {
+    width: 30px;
+    height: 30px;
+    background-color: #c6c6c6;
+    border: 2px solid #fff;
+    border-bottom-color: #555;
+    border-right-color: #555;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 14px;
+    cursor: pointer;
+    font-family: 'Press Start 2P', cursive;
+}
+
+.cs-cell.revealed {
+    background-color: #c6c6c6;
+    border: 1px solid #8b8b8b;
+}
+
+.cs-cell.mine {
+    background-color: #ff0000;
+}
+
+.cs-cell.n1 {
+    color: blue;
+}
+
+.cs-cell.n2 {
+    color: green;
+}
+
+.cs-cell.n3 {
+    color: red;
+}
+
+.cs-cell.n4 {
+    color: darkblue;
+}
+
+.cs-cell.n5 {
+    color: darkred;
+}
+
+.cs-cell.n6 {
+    color: teal;
+}
+
+.cs-cell.n7 {
+    color: black;
+}
+
+.cs-cell.n8 {
+    color: gray;
+}
+
+.cs-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #c6c6c6;
+    border: 2px solid #555;
+    border-bottom-color: #fff;
+    border-right-color: #fff;
+    padding: 5px;
+    margin-bottom: 10px;
+    width: 260px;
+    /* Approx grid width */
+    margin: 0 auto 10px auto;
+}
+
+.cs-stat {
+    /* MC LCD Display Style */
+    background-color: #000;
+    color: #ff0000;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 12px;
+    padding: 4px 8px;
+    border: 2px solid #373737;
+    border-top-color: #555;
+    border-left-color: #555;
+    text-shadow: 0 0 4px #ff0000;
+}
+
+/* Fishing Game */
+.fishing-area {
+    width: 100%;
+    height: 150px;
+    /* MC Water Color */
+    background-color: #4fa4b8;
+    background-image: repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.05) 0px,
+        rgba(255, 255, 255, 0.05) 2px,
+        transparent 2px,
+        transparent 4px
+    );
+    border: 4px solid #000;
+    border-top-color: #2d5c8b;
+    border-left-color: #2d5c8b;
+    border-right-color: #7ec8e3;
+    border-bottom-color: #7ec8e3;
+    position: relative;
+    margin-bottom: 10px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.fishing-status {
+    color: white;
+    text-shadow: 1px 1px 0 #000;
+    margin-bottom: 20px;
+    text-align: center;
+    z-index: 2;
+}
+
+.fishing-bobber {
+    width: 10px;
+    height: 10px;
+    background-color: red;
+    border: 1px solid white;
+    border-radius: 50%;
+    position: relative;
+    transition: transform 0.1s;
+}
+
+.fishing-bobber::after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: 3px;
+    width: 4px;
+    height: 4px;
+    background-color: white;
+    border-radius: 50%;
+}
+
+.fishing-bobber.floating {
+    animation: float 2s infinite ease-in-out;
+}
+
+.fishing-bobber.bobbing {
+    transform: translateY(10px);
+    animation: bob 0.2s infinite alternate;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+@keyframes bob {
+    from {
+        transform: translateY(5px);
+    }
+
+    to {
+        transform: translateY(15px);
+    }
+}

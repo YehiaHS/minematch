@@ -1,0 +1,95 @@
+/* Trade Overlay - MC Villager Trading Style */
+.trade-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 4000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.trade-modal {
+    width: 300px;
+    max-width: 95vw;
+    max-height: 85vh;
+    /* MC Panel Style */
+    background-color: #c6c6c6;
+    border: 4px solid #000;
+    border-top-color: #fff;
+    border-left-color: #fff;
+    border-right-color: #373737;
+    border-bottom-color: #373737;
+    padding: 16px;
+    color: #3f3f3f;
+    display: flex;
+    flex-direction: column;
+    box-shadow: inset 2px 2px 0 #fff, inset -2px -2px 0 #555;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.trade-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    font-size: 14px;
+    border-bottom: 4px solid #555;
+    padding-bottom: 12px;
+    flex-shrink: 0;
+    font-family: 'Press Start 2P', cursive;
+    color: #3f3f3f;
+    text-shadow: 1px 1px 0 #fff;
+}
+
+.trade-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    overflow-y: auto;
+    flex: 1;
+    min-height: 0;
+}
+
+.trade-offer {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    /* MC Slot Style */
+    background-color: #8b8b8b;
+    padding: 12px;
+    border: 4px solid #000;
+    border-top-color: #373737;
+    border-left-color: #373737;
+    border-right-color: #fff;
+    border-bottom-color: #fff;
+    box-shadow: inset 2px 2px 0 #555, inset -2px -2px 0 #c6c6c6;
+}
+
+.trade-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 60px;
+}
+
+.trade-item img {
+    width: 40px;
+    height: 40px;
+    image-rendering: pixelated;
+}
+
+.trade-arrow {
+    font-size: 24px;
+    color: #3f3f3f;
+    text-shadow: 1px 1px 0 #fff;
+}
+
+.trade-actions {
+    width: 100%;
+}

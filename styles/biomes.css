@@ -1,0 +1,75 @@
+/* Biome Backgrounds for Cards - MC Textures */
+.card.biome-nether {
+    background-image: url('https://static.wikia.nocookie.net/minecraft_gamepedia/images/1/12/Netherrack_JE4_BE2.png');
+    background-size: cover;
+    image-rendering: pixelated;
+    color: #fff;
+    border-color: #5e2626 !important;
+}
+
+.card.biome-end {
+    background-image: url('https://static.wikia.nocookie.net/minecraft_gamepedia/images/c/c1/End_Stone_JE3_BE2.png');
+    background-size: cover;
+    image-rendering: pixelated;
+    color: #d1a3ff;
+    border-color: #2e2e3e !important;
+}
+
+.card.biome-desert {
+    background-image: url('https://static.wikia.nocookie.net/minecraft_gamepedia/images/1/18/Sand_JE5_BE3.png');
+    background-size: cover;
+    image-rendering: pixelated;
+    color: #3f3f3f;
+    border-color: #dbd3a0 !important;
+}
+
+.card.biome-snow {
+    background-image: url('https://static.wikia.nocookie.net/minecraft_gamepedia/images/3/36/Snow_Block_JE2_BE2.png');
+    background-size: cover;
+    image-rendering: pixelated;
+    color: #3f3f3f;
+    border-color: #fff !important;
+}
+
+.card.biome-ocean {
+    background-image: url('https://static.wikia.nocookie.net/minecraft_gamepedia/images/c/cc/Prismarine_JE2_BE1.png');
+    background-size: cover;
+    image-rendering: pixelated;
+    color: #fff;
+    border-color: #4b7f76 !important;
+}
+
+.card.biome-jungle {
+    background-image: url('https://static.wikia.nocookie.net/minecraft_gamepedia/images/c/c1/Jungle_Log_JE3_BE1.png');
+    background-size: cover;
+    image-rendering: pixelated;
+    color: #fff;
+    border-color: #574524 !important;
+}
+
+.card.biome-mushroom_island {
+    background-image: url('https://static.wikia.nocookie.net/minecraft_gamepedia/images/2/27/Mycelium_JE2_BE2.png');
+    background-size: cover;
+    image-rendering: pixelated;
+    color: #fff;
+    border-color: #6f566c !important;
+}
+
+.card.biome-deep_dark {
+    background-image: url('https://static.wikia.nocookie.net/minecraft_gamepedia/images/6/64/Sculk_JE1_BE1.png');
+    background-size: cover;
+    image-rendering: pixelated;
+    color: #00aaaa;
+    border-color: #0d1216 !important;
+}
+
+/* Adjust text readability on textured backgrounds */
+.card.biome-nether .card-info,
+.card.biome-end .card-info,
+.card.biome-deep_dark .card-info,
+.card.biome-jungle .card-info,
+.card.biome-ocean .card-info {
+    text-shadow: 2px 2px 0 #000, -1px -1px 0 #000;
+}
+
+/* MC Border style maintained */

@@ -1,0 +1,23 @@
+{
+  "name": "MineMatch",
+  "short_name": "MineMatch",
+  "description": "A Minecraft-themed dating app game - Swipe right on your favorite mobs!",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#8b8b8b",
+  "theme_color": "#8b8b8b",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "assets/images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "categories": ["games", "entertainment"]
+}

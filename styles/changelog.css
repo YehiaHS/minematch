@@ -1,0 +1,84 @@
+/* Changelog Overlay - MC Book Style */
+.changelog-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    z-index: 3500;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.changelog-modal {
+    width: 320px;
+    max-height: 80%;
+    /* MC Panel Style */
+    background-color: #c6c6c6;
+    border: 4px solid #000;
+    border-top-color: #fff;
+    border-left-color: #fff;
+    border-right-color: #373737;
+    border-bottom-color: #373737;
+    padding: 12px;
+    color: #3f3f3f;
+    display: flex;
+    flex-direction: column;
+    box-shadow: inset 2px 2px 0 #fff, inset -2px -2px 0 #555;
+}
+
+.changelog-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 14px;
+    font-family: 'Press Start 2P', cursive;
+    border-bottom: 4px solid #555;
+    padding-bottom: 8px;
+    color: #3f3f3f;
+    text-shadow: 1px 1px 0 #fff;
+}
+
+.changelog-content {
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.patch-entry {
+    /* MC Slot Inset Style */
+    background-color: #8b8b8b;
+    padding: 8px;
+    border: 4px solid #000;
+    border-top-color: #373737;
+    border-left-color: #373737;
+    border-right-color: #fff;
+    border-bottom-color: #fff;
+    box-shadow: inset 2px 2px 0 #555, inset -2px -2px 0 #c6c6c6;
+}
+
+.patch-title {
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #ffaa00;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 10px;
+    text-shadow: 2px 2px 0 #553300;
+}
+
+.patch-entry ul {
+    padding-left: 16px;
+    margin: 0;
+    font-size: 9px;
+    font-family: 'Press Start 2P', cursive;
+    color: #fff;
+    text-shadow: 1px 1px 0 #000;
+}
+
+.patch-entry li {
+    margin-bottom: 4px;
+}

@@ -1,0 +1,56 @@
+/* Server Status Indicator - MC Signal Bars */
+.server-status {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 2px;
+    align-items: flex-end;
+    height: 15px;
+    z-index: 1000;
+    opacity: 0.8;
+}
+
+.signal-bar {
+    width: 4px;
+    /* MC Green */
+    background-color: #55ff55;
+    border: 1px solid #000;
+    image-rendering: pixelated;
+}
+
+.bar-1 {
+    height: 4px;
+}
+
+.bar-2 {
+    height: 7px;
+}
+
+.bar-3 {
+    height: 10px;
+}
+
+.bar-4 {
+    height: 13px;
+}
+
+/* Animation for "lag" simulation */
+.server-status:hover .signal-bar {
+    animation: signalFlicker 2s infinite;
+}
+
+@keyframes signalFlicker {
+
+    0%,
+    100% {
+        background-color: #55ff55;
+    }
+
+    50% {
+        background-color: #ffaa00;
+    }
+
+    /* Lag spike */
+}

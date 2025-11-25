@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#8b8b8b">
+    <meta name="description" content="MineMatch - A Minecraft-themed dating app game">
+    <title>MineMatch</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="assets/images/icon-192.png">
+</head>
+
+<body>
+    <!-- Parallax Minecraft Background -->
+    <div id="parallax-bg">
+        <div class="parallax-layer parallax-layer-1"></div>
+        <div class="parallax-layer parallax-layer-2"></div>
+        <div class="parallax-layer parallax-layer-3"></div>
+    </div>
+
+    <div id="splash-screen" class="splash-screen">
+        <div class="splash-content">
+            <div class="mojang-logo">MOJANG</div>
+            <div class="loading-bar-container">
+                <div class="loading-bar"></div>
+            </div>
+            <div class="loading-text">Loading World...</div>
+        </div>
+    </div>
+    <div id="app" style="display: none;">
+        <div class="header">
+            <div class="header-left">
+                <span class="logo">MineMatch</span>
+                <span style="font-size: 10px; color: var(--mc-emerald);">💎 <span id="emerald-count">0</span></span>
+            </div>
+            <div class="header-right">
+                <div id="btn-shop" class="btn-small" title="Shop">🛒</div>
+                <div id="btn-matches" class="btn-small" title="Matches">📖</div>
+                <div id="btn-filter" class="btn-small" title="Filter">▼</div>
+                <div id="btn-profile" class="btn-small" title="Profile">👤</div>
+                <div id="btn-settings" class="btn-small" title="Settings">⚙️</div>
+                <div id="btn-music" class="btn-small" title="Music">♫</div>
+                <div id="btn-theme" class="btn-small" title="Theme">☀</div>
+            </div>
+        </div>
+
+        <!-- Server Status -->
+        <div class="server-status" title="Server Status: Online">
+            <div class="signal-bar bar-1"></div>
+            <div class="signal-bar bar-2"></div>
+            <div class="signal-bar bar-3"></div>
+            <div class="signal-bar bar-4"></div>
+        </div>
+
+        <!-- Boss Bar -->
+        <div id="boss-bar-container" class="boss-bar-container">
+            <div id="boss-name" class="boss-name">Ender Dragon</div>
+            <div class="boss-bar-bg">
+                <div id="boss-bar-fill" class="boss-bar-fill"></div>
+            </div>
+        </div>
+
+        <!-- Main Card Container -->
+        <div class="card-container" id="card-container">
+            <!-- Cards will be injected here -->
+        </div>
+
+        <!-- Player Stats -->
+        <div class="stats-container">
+            <div class="bars-row">
+                <div id="health-bar"></div>
+                <div id="hunger-bar"></div>
+            </div>
+            <div class="xp-container">
+                <div class="xp-bar-bg"></div>
+                <div id="xp-fill" class="xp-fill"></div>
+                <div id="xp-level" class="xp-level">0</div>
+            </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+            <div class="btn-small-round" id="btn-rewind" title="Rewind">↺</div>
+            <div class="btn btn-nope" id="btn-nope">X</div>
+            <div class="btn-super" id="btn-super" title="Super Like">★</div>
+            <div class="btn btn-like" id="btn-like">O</div>
+            <div class="btn-small-round" id="btn-boost" title="Boost">⚡</div>
+        </div>
+
+        <!-- Match Overlay -->
+        <div id="overlay" class="overlay">IT'S A MATCH!</div>
+
+        <!-- Chat Overlay -->
+        <div id="chat-overlay" class="chat-overlay">
+            <div class="chat-modal">
+                <div class="chat-header">
+                    <div style="display: flex; gap: 10px; align-items: center;">
+                        <button id="btn-chat-back" class="btn-small" style="display: none;">&lt;</button>
+                        <span id="chat-partner-name">Matches</span>
+                    </div>
+                    <div style="display: flex; gap: 5px;">
+                        <button id="btn-unmatch" class="btn-small" style="display: none; color: var(--mc-red);"
+                            title="Unmatch">⚠</button>
+                        <button id="btn-chat-close" class="btn-close">X</button>
+                    </div>
+                </div>
+
+                <div id="match-list" class="match-list">
+                    <!-- Matches injected here -->
+                </div>
+
+                <div id="chat-area" class="chat-area">
+                    <div id="chat-messages" class="chat-messages"></div>
+                    <div class="chat-input-area">
+                        <button id="btn-gift" class="btn-mc" style="width: auto;" title="Send Gift">🎁</button>
+                        <button id="btn-emoji" class="btn-mc" style="width: auto;" title="Emoji">☺</button>
+                        <button id="btn-poke" class="btn-mc" style="width: auto;" title="Poke">⚔</button>
+                        <button id="btn-voice" class="btn-mc" style="width: auto;" title="Voice Note">🎤</button>
+                        <input type="text" id="chat-input" class="chat-input" placeholder="Say something...">
+                        <button id="btn-send" class="btn-mc" style="width: auto;">></button>
+                    </div>
+                    <div id="typing-indicator" class="typing-indicator" style="display: none;">Typing...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Overlay -->
+        <div id="profile-overlay" class="profile-overlay">
+            <div class="profile-modal">
+                <div class="profile-header">
+                    <span>My Profile</span>
+                    <button id="btn-profile-close" class="btn-close">X</button>
+                </div>
+
+                <div class="profile-tabs">
+                    <button class="tab-btn active" data-tab="tab-profile">Profile</button>
+                    <button class="tab-btn" data-tab="tab-inventory">Inventory</button>
+                    <button class="tab-btn" data-tab="tab-stats">Stats</button>
+                    <button class="tab-btn" data-tab="tab-achievements">Advancements</button>
+                    <button class="tab-btn" data-tab="tab-leaderboard">Leaderboard</button>
+                    <button class="tab-btn" data-tab="tab-games">Games</button>
+                </div>
+
+                <div class="profile-content">
+                    <!-- Profile Tab -->
+                    <div id="tab-profile" class="tab-content active">
+                        <div class="profile-header">
+                            <img id="profile-preview-img" src="https://mc-heads.net/body/Steve/right"
+                                alt="Skin Preview">
+                            <div class="profile-details">
+                                <label>Name:</label>
+                                <input type="text" id="profile-name" class="mc-input" value="Steve">
+                                <label>Bio:</label>
+                                <textarea id="profile-bio" class="mc-input" rows="3">Just a miner.</textarea>
+                            </div>
+                        </div>
+                        <div class="skin-selector">
+                            <label>Skin URL:</label>
+                            <input type="text" id="profile-skin" class="mc-input"
+                                placeholder="https://mc-heads.net/body/Steve/right">
+                        </div>
+                    </div>
+
+                    <!-- Inventory Tab -->
+                    <div id="tab-inventory" class="tab-content">
+                        <div class="inventory-container">
+                            <div class="equipment-slots">
+                                <div class="slot" id="slot-head"></div>
+                                <div class="slot" id="slot-chest"></div>
+                                <div class="slot" id="slot-legs"></div>
+                                <div class="slot" id="slot-feet"></div>
+                                <div class="slot" id="slot-offhand"></div>
+                                <div class="slot" id="slot-mainhand"></div>
+                            </div>
+                            <div class="inventory-grid" id="inventory-grid">
+                                <!-- Inventory items injected here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stats Tab -->
+                    <div id="tab-stats" class="tab-content">
+                        <div id="stats-list"></div>
+                    </div>
+
+                    <!-- Achievements Tab -->
+                    <div id="tab-achievements" class="tab-content">
+                        <div id="achievements-list"></div>
+                    </div>
+
+                    <!-- Leaderboard Tab -->
+                    <div id="tab-leaderboard" class="tab-content">
+                        <select id="lb-selector" class="lb-selector">
+                            <option value="swipes">Top Swipers</option>
+                            <option value="matches">Most Matches</option>
+                            <option value="wealth">Richest (Emeralds)</option>
+                        </select>
+                        <div id="leaderboard-list"></div>
+                    </div>
+
+                    <!-- Games Tab -->
+                    <div id="tab-games" class="tab-content"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>

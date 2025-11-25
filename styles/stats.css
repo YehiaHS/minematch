@@ -1,0 +1,170 @@
+.stats-container {
+    position: absolute;
+    bottom: 95px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    pointer-events: none;
+    z-index: 10;
+    padding: 0 16px;
+    box-sizing: border-box;
+}
+
+/* Leaderboards - MC Style */
+.lb-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 12px;
+    border-bottom: 2px solid #373737;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 10px;
+    color: #fff;
+    text-shadow: 2px 2px 0 #3f3f3f;
+    background-color: #8b8b8b;
+}
+
+.lb-row:hover {
+    background-color: #9f9f9f;
+}
+
+.lb-row.highlight {
+    background-color: #5a5a5a;
+    border: 2px solid #ffaa00;
+    box-shadow: inset 2px 2px 0 #8b8b8b, inset -2px -2px 0 #373737;
+}
+
+.lb-rank {
+    width: 30px;
+    font-weight: bold;
+    color: #ffaa00;
+    text-shadow: 2px 2px 0 #553300;
+}
+
+.lb-name {
+    flex: 1;
+    text-align: left;
+}
+
+.lb-score {
+    text-align: right;
+    color: #55ff55;
+    text-shadow: 2px 2px 0 #005500;
+}
+
+.lb-selector {
+    width: 100%;
+    margin-bottom: 12px;
+    padding: 8px 12px;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 10px;
+    background-color: #000;
+    border: 4px solid #000;
+    border-top-color: #373737;
+    border-left-color: #373737;
+    border-right-color: #8b8b8b;
+    border-bottom-color: #8b8b8b;
+    color: #55ff55;
+}
+
+.bars-row {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 340px;
+    margin-bottom: 4px;
+    padding: 4px 8px;
+    background-color: rgba(0, 0, 0, 0.6);
+    box-sizing: border-box;
+}
+
+.icon-heart,
+.icon-hunger {
+    width: 18px;
+    height: 18px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    display: inline-block;
+    image-rendering: pixelated;
+}
+
+/* Hearts */
+.icon-heart.full {
+    background-image: url('https://minecraft.wiki/images/Heart.png');
+}
+
+.icon-heart.half {
+    background-image: url('https://minecraft.wiki/images/Half_Heart.png');
+}
+
+.icon-heart.empty {
+    background-image: url('https://minecraft.wiki/images/Empty_Heart.png');
+}
+
+/* Hunger */
+.icon-hunger.full {
+    background-image: url('https://minecraft.wiki/images/Hunger_Bar.png');
+}
+
+/* Need correct sprite */
+.icon-hunger.full {
+    background-image: url('https://minecraft.wiki/images/Shank.png');
+}
+
+.icon-hunger.half {
+    background-image: url('https://minecraft.wiki/images/Half_Shank.png');
+}
+
+.icon-hunger.empty {
+    background-image: url('https://minecraft.wiki/images/Empty_Shank.png');
+}
+
+/* XP Bar - Authentic Minecraft */
+.xp-container {
+    width: 340px;
+    height: 10px;
+    background-color: #000;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
+    border: 2px solid #1a1a1a;
+}
+
+.xp-bar-bg {
+    width: 100%;
+    height: 100%;
+    background-color: #000;
+}
+
+.xp-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    /* Authentic MC XP green with blocky segments */
+    background-color: #7fcc19;
+    background-image: repeating-linear-gradient(
+        90deg,
+        #80ff20 0px,
+        #80ff20 4px,
+        #7fcc19 4px,
+        #7fcc19 8px
+    );
+    width: 0%;
+    transition: width 0.3s linear;
+    image-rendering: pixelated;
+}
+
+.xp-fill::after {
+    display: none;
+}
+
+.xp-level {
+    position: absolute;
+    top: -18px;
+    color: #80ff20;
+    font-size: 14px;
+    font-family: 'Press Start 2P', cursive;
+    text-shadow: 2px 2px 0 #000, -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000;
+}

@@ -1,0 +1,155 @@
+/* Realms Overlay - MC Server List Style */
+.realms-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 1600;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.realms-modal {
+    width: 350px;
+    max-width: 95vw;
+    max-height: 85vh;
+    /* MC Panel Style */
+    background-color: #c6c6c6;
+    border: 4px solid #000;
+    border-top-color: #fff;
+    border-left-color: #fff;
+    border-right-color: #373737;
+    border-bottom-color: #373737;
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+    color: #3f3f3f;
+    box-shadow: inset 2px 2px 0 #fff, inset -2px -2px 0 #555;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.realms-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 14px;
+    border-bottom: 4px solid #555;
+    padding-bottom: 12px;
+    flex-shrink: 0;
+    font-family: 'Press Start 2P', cursive;
+    color: #3f3f3f;
+    text-shadow: 1px 1px 0 #fff;
+}
+
+.realms-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    flex: 1;
+    min-height: 0;
+}
+
+.realm-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    /* MC Server List Item Style */
+    background-color: #8b8b8b;
+    border: 4px solid #000;
+    border-top-color: #373737;
+    border-left-color: #373737;
+    border-right-color: #fff;
+    border-bottom-color: #fff;
+    cursor: pointer;
+    box-shadow: inset 2px 2px 0 #555, inset -2px -2px 0 #c6c6c6;
+}
+
+.realm-item:hover {
+    background-color: #9f9f9f;
+}
+
+.realm-item:active {
+    border-top-color: #fff;
+    border-left-color: #fff;
+    border-right-color: #373737;
+    border-bottom-color: #373737;
+    box-shadow: inset 2px 2px 0 #c6c6c6, inset -2px -2px 0 #555;
+}
+
+.realm-item img {
+    width: 40px;
+    height: 40px;
+    image-rendering: pixelated;
+    border: 2px solid #000;
+}
+
+.realm-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.realm-name {
+    font-weight: bold;
+    color: #fff;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 10px;
+    text-shadow: 2px 2px 0 #3f3f3f;
+}
+
+.realm-members {
+    font-size: 8px;
+    color: #aaa;
+    font-family: 'Press Start 2P', cursive;
+    text-shadow: 1px 1px 0 #000;
+}
+
+.realm-chat-area {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.realm-chat-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.realm-messages {
+    flex: 1;
+    /* MC Chat Box Inset Style */
+    background-color: #000;
+    border: 4px solid #000;
+    border-top-color: #373737;
+    border-left-color: #373737;
+    border-right-color: #8b8b8b;
+    border-bottom-color: #8b8b8b;
+    margin-bottom: 10px;
+    padding: 10px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    box-shadow: inset 2px 2px 0 #1a1a1a;
+}
+
+.realm-input-area {
+    display: flex;
+    gap: 5px;
+}
+
+.msg-sender {
+    font-weight: bold;
+    color: #ffaa00;
+    margin-right: 5px;
+    text-shadow: 2px 2px 0 #553300;
+}
