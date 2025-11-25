@@ -1,7 +1,7 @@
 import { state, updateState, subscribe } from './state.js';
 import { randomInt, sleep } from './utils.js';
 
-const OPENROUTER_API_KEY = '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';
+const OPENROUTER_API_KEY = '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';
 const GOOGLE_API_KEY = 'AIzaSyBbAD1WVUTUinrcb_iM-p5LFbRPNaoJLLk';
 
 // Feature 1: Message character limit
